@@ -1,0 +1,9 @@
+# Install PyTorch (>= 2.8, not 2.9.*) for your CUDA version first: https://pytorch.org
+nnunetv2==2.8.1
+monai==1.6.2
+SimpleITK
+nibabel
+scikit-image
+scipy
+pandas
+tabulate

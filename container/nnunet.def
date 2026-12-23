@@ -1,0 +1,26 @@
+Bootstrap: docker
+From: pytorch/pytorch:2.8.0-cuda12.6-cudnn9-runtime
+
+# Singularity/Apptainer image for the benchmark.
+# Build:  singularity build --fakeroot nnunet.sif container/nnunet.def   (or: sbatch slurm/build_container.sbatch)
+# torch 2.8.0: minimum required by monai 1.6.2; nnunetv2 2.8.1 excludes 2.9.*. CUDA 12.6 -> NVIDIA driver >= 525.
+# torch is pinned in pip install too, otherwise pip upgrades it to a CUDA 13 build (driver >= 580).
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+    pip install --no-cache-dir \
+        torch==2.8.0 nnunetv2==2.8.1 monai==1.6.2 tabulate \
+        SimpleITK nibabel scikit-image scipy pandas
+    # record installed versions (reproducibility)
+    pip freeze > /opt/pip-freeze.txt
+
+%environment
+    export PYTHONUNBUFFERED=1
+    export nnUNet_compile=f
+
+%runscript
+    exec "$@"
+
+%labels
+    Purpose nnU-Net v2 benchmark: kidney, tumor, renal artery and vein segmentation (KiPA22)

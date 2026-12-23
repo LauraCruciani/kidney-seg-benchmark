@@ -1,0 +1,13 @@
+# data, results and logs never go in the repository
+data/
+results/
+logs/
+*.nii
+*.nii.gz
+*.pth
+*.npz
+*.sif
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
